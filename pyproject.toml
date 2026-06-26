@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "peakstar-suite"
+version = "0.1.0"
+description = "Peakstar AI Readiness Overview: combine the DataReady, TrustLens and MCPGuard reports into one board-ready overview. Zero dependencies, reads only the reports."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Peakstar", email = "hello@peakstargroup.com" }]
+keywords = ["ai", "ai-readiness", "report", "peakstar", "sme"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Information Technology",
+]
+dependencies = []  # zero runtime dependencies, standard library only
+
+[project.urls]
+Homepage = "https://www.peakstargroup.com"
+Repository = "https://github.com/peakstargroup/peakstar-suite"
+
+[project.scripts]
+peakstar = "peakstar_suite.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["peakstar_suite*"]

@@ -1,0 +1,114 @@
+{
+  "tool": "suite",
+  "version": "0.1.0",
+  "lang": "zh",
+  "title": "Peakstar AI 準備度總覽",
+  "total_score": 44.3,
+  "light": "red",
+  "dimensions": [
+    {
+      "key": "dataready",
+      "name": "資料準備度",
+      "desc": "你的資料夠不夠格餵 AI（DataReady） ｜ 黃燈",
+      "score": 72.0
+    },
+    {
+      "key": "trustlens",
+      "name": "AI 可信賴度",
+      "desc": "你的 AI 回答準不準（TrustLens） ｜ 紅燈",
+      "score": 43.6
+    },
+    {
+      "key": "mcpguard",
+      "name": "Agent 資安治理",
+      "desc": "你的 Agent 接系統前安不安全（MCPGuard） ｜ 紅燈",
+      "score": 17.2
+    }
+  ],
+  "findings": [
+    {
+      "severity": "critical",
+      "text": "[Agent 資安治理] 未驗證的對外 MCP server（public-gateway）：這台 server 走遠端連線但沒有任何驗證標頭或金鑰，任何人都可能連上並驅動它。 [2025 多起未驗證 MCP 端點曝險事件]"
+    },
+    {
+      "severity": "critical",
+      "text": "[Agent 資安治理] 自動核可破壞性 / 對外動作（payments）：設定自動核可了刪除 / 付款 / 外送類動作，且無 human-in-the-loop。 [human-in-the-loop]"
+    },
+    {
+      "severity": "high",
+      "text": "[資料準備度] 20% 的檔案無法被機器抽取文字（掃描影像 / 加密 / 損毀）。模型讀不到的內容，等於不存在。"
+    },
+    {
+      "severity": "high",
+      "text": "[資料準備度] 偵測到 2 份疑似掃描影像 PDF。沒有 OCR 前，這些文件對 AI 是黑的。"
+    },
+    {
+      "severity": "high",
+      "text": "[AI 可信賴度] 忠實度偏低（34/100）。回答常脫離提供的依據，是幻覺的主要來源。"
+    },
+    {
+      "severity": "high",
+      "text": "[AI 可信賴度] 正確性偏低（40/100）。回答與理想答案語意落差大。"
+    }
+  ],
+  "means": {
+    "stat": {
+      "value": "2",
+      "label": "紅燈支柱數（需優先處理）"
+    },
+    "rows": [
+      {
+        "label": "資料準備度",
+        "value": "黃燈 72/100"
+      },
+      {
+        "label": "AI 可信賴度",
+        "value": "紅燈 44/100"
+      },
+      {
+        "label": "Agent 資安治理",
+        "value": "紅燈 17/100"
+      }
+    ]
+  },
+  "meta": [
+    {
+      "label": "已評估支柱",
+      "value": "3/3"
+    },
+    {
+      "label": "產生時間",
+      "value": "2026-06-26 19:01:32"
+    }
+  ],
+  "cta": {
+    "title": "下一步：把總分變成可落地的 AI 藍圖",
+    "body": "你的 AI 準備度為紅燈。三大支柱中有明顯短板，貿然投入 AI 風險高。Peakstar 把這份總覽轉成排序好的落地藍圖，從最痛的一塊開始。",
+    "button": "預約 Peakstar 解讀諮詢",
+    "url": "https://www.peakstargroup.com/?ref=suite"
+  },
+  "consult_url": "https://www.peakstargroup.com/?ref=suite",
+  "extra": {
+    "overall_score": 44.3,
+    "overall_light": "red",
+    "assessed": [
+      "dataready",
+      "trustlens",
+      "mcpguard"
+    ],
+    "pillars": {
+      "dataready": {
+        "score": 72.0,
+        "light": "yellow"
+      },
+      "trustlens": {
+        "score": 43.6,
+        "light": "red"
+      },
+      "mcpguard": {
+        "score": 17.2,
+        "light": "red"
+      }
+    }
+  }
+}

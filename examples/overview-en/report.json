@@ -1,0 +1,114 @@
+{
+  "tool": "suite",
+  "version": "0.1.0",
+  "lang": "en",
+  "title": "Peakstar AI Readiness Overview",
+  "total_score": 44.3,
+  "light": "red",
+  "dimensions": [
+    {
+      "key": "dataready",
+      "name": "Data Readiness",
+      "desc": "Whether your data is ready to feed AI (DataReady) ｜ Yellow",
+      "score": 72.0
+    },
+    {
+      "key": "trustlens",
+      "name": "AI Trustworthiness",
+      "desc": "Whether your AI answers are accurate (TrustLens) ｜ Red",
+      "score": 43.6
+    },
+    {
+      "key": "mcpguard",
+      "name": "Agent Security",
+      "desc": "Whether your agent is safe to connect (MCPGuard) ｜ Red",
+      "score": 17.2
+    }
+  ],
+  "findings": [
+    {
+      "severity": "critical",
+      "text": "[Agent Security] 未驗證的對外 MCP server（public-gateway）：這台 server 走遠端連線但沒有任何驗證標頭或金鑰，任何人都可能連上並驅動它。 [2025 多起未驗證 MCP 端點曝險事件]"
+    },
+    {
+      "severity": "critical",
+      "text": "[Agent Security] 自動核可破壞性 / 對外動作（payments）：設定自動核可了刪除 / 付款 / 外送類動作，且無 human-in-the-loop。 [human-in-the-loop]"
+    },
+    {
+      "severity": "high",
+      "text": "[Data Readiness] 20% 的檔案無法被機器抽取文字（掃描影像 / 加密 / 損毀）。模型讀不到的內容，等於不存在。"
+    },
+    {
+      "severity": "high",
+      "text": "[Data Readiness] 偵測到 2 份疑似掃描影像 PDF。沒有 OCR 前，這些文件對 AI 是黑的。"
+    },
+    {
+      "severity": "high",
+      "text": "[AI Trustworthiness] 忠實度偏低（34/100）。回答常脫離提供的依據，是幻覺的主要來源。"
+    },
+    {
+      "severity": "high",
+      "text": "[AI Trustworthiness] 正確性偏低（40/100）。回答與理想答案語意落差大。"
+    }
+  ],
+  "means": {
+    "stat": {
+      "value": "2",
+      "label": "Red pillars (address first)"
+    },
+    "rows": [
+      {
+        "label": "Data Readiness",
+        "value": "Yellow 72/100"
+      },
+      {
+        "label": "AI Trustworthiness",
+        "value": "Red 44/100"
+      },
+      {
+        "label": "Agent Security",
+        "value": "Red 17/100"
+      }
+    ]
+  },
+  "meta": [
+    {
+      "label": "Pillars assessed",
+      "value": "3/3"
+    },
+    {
+      "label": "Generated",
+      "value": "2026-06-26 19:01:33"
+    }
+  ],
+  "cta": {
+    "title": "Next step: turn the score into an actionable AI roadmap",
+    "body": "Your AI readiness is Red, with clear weak pillars; investing now is risky. Peakstar turns this overview into a prioritized roadmap, starting from the most painful gap.",
+    "button": "Book a Peakstar review",
+    "url": "https://www.peakstargroup.com/?ref=suite"
+  },
+  "consult_url": "https://www.peakstargroup.com/?ref=suite",
+  "extra": {
+    "overall_score": 44.3,
+    "overall_light": "red",
+    "assessed": [
+      "dataready",
+      "trustlens",
+      "mcpguard"
+    ],
+    "pillars": {
+      "dataready": {
+        "score": 72.0,
+        "light": "yellow"
+      },
+      "trustlens": {
+        "score": 43.6,
+        "light": "red"
+      },
+      "mcpguard": {
+        "score": 17.2,
+        "light": "red"
+      }
+    }
+  }
+}

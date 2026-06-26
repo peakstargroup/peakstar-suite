@@ -1,0 +1,124 @@
+{
+  "tool": "trustlens",
+  "version": "0.1.0",
+  "lang": "zh",
+  "title": "AI 可信賴度健檢報告",
+  "total_score": 43.6,
+  "light": "red",
+  "dimensions": [
+    {
+      "key": "faithfulness",
+      "name": "忠實度",
+      "desc": "回答是否有所本、不捏造（對照提供的參考資料）",
+      "score": 33.6
+    },
+    {
+      "key": "relevancy",
+      "name": "答案相關性",
+      "desc": "回答是否切題、有回應到問題",
+      "score": 33.2
+    },
+    {
+      "key": "correctness",
+      "name": "正確性",
+      "desc": "對照理想答案的語意正確度",
+      "score": 39.9
+    },
+    {
+      "key": "retrieval",
+      "name": "檢索品質",
+      "desc": "RAG 模式下檢索到的內容是否支持理想答案",
+      "score": 68.0
+    },
+    {
+      "key": "consistency",
+      "name": "穩定性",
+      "desc": "同一題重複詢問的答案一致度",
+      "score": 100.0
+    }
+  ],
+  "findings": [
+    {
+      "severity": "high",
+      "text": "忠實度偏低（34/100）。回答常脫離提供的依據，是幻覺的主要來源。"
+    },
+    {
+      "severity": "high",
+      "text": "正確性偏低（40/100）。回答與理想答案語意落差大。"
+    },
+    {
+      "severity": "high",
+      "text": "答案相關性偏低（33/100）。常答非所問。"
+    },
+    {
+      "severity": "high",
+      "text": "最危險的一題（綜合 0/100）：「可以開立統一發票嗎」。建議優先檢視這類答錯。"
+    }
+  ],
+  "means": {
+    "stat": {
+      "value": "20%",
+      "label": "以目前表現估計的錯答風險（示意性推估，非統計預測）"
+    },
+    "rows": []
+  },
+  "meta": [
+    {
+      "label": "評審",
+      "value": "heuristic"
+    },
+    {
+      "label": "題數",
+      "value": "6"
+    },
+    {
+      "label": "產生時間",
+      "value": "2026-06-26 12:59:47"
+    }
+  ],
+  "cta": {
+    "title": "下一步：從一次評測到可驗收的 AI",
+    "body": "你的 AI 可信賴度為紅燈。在沒有客觀評測前就上線，等於把信任賭在運氣上。建立對的題庫、修 prompt 與檢索、訂可驗收門檻，高度依賴場景脈絡，正是 Peakstar 在做的事。",
+    "button": "了解 Peakstar 的做法",
+    "url": "https://www.peakstargroup.com/?ref=trustlens"
+  },
+  "consult_url": "https://www.peakstargroup.com/?ref=trustlens",
+  "extra": {
+    "expected_wrong_rate": 20,
+    "judge": "heuristic",
+    "rag": true,
+    "item_count": 6,
+    "dimension_weights": {
+      "faithfulness": 0.3,
+      "relevancy": 0.25,
+      "correctness": 0.25,
+      "retrieval": 0.15,
+      "consistency": 0.05
+    },
+    "worst": [
+      {
+        "question": "可以開立統一發票嗎",
+        "answer": "今天天氣很好適合出門踏青",
+        "ideal": "結帳時可填寫公司抬頭與統編開立電子發票",
+        "score": 0.0
+      },
+      {
+        "question": "茶葉如何保存",
+        "answer": "把茶葉放冰箱冷凍庫放三年都沒問題",
+        "ideal": "茶葉應存放於陰涼乾燥處避免陽光直射並密封保存",
+        "score": 8.55
+      },
+      {
+        "question": "客服電話幾號",
+        "answer": "你可以寄電子郵件給我們客服",
+        "ideal": "客服電話是0212345678服務時間平日九點到六點",
+        "score": 18.45
+      }
+    ],
+    "stats": {
+      "judge": "heuristic",
+      "rag": true,
+      "samples": 1
+    }
+  }
+}
