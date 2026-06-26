@@ -26,6 +26,18 @@ Peakstar 的三個開源健檢工具各看一個面向：
 
 `peakstar-suite` 把這三份 `report.json` 合成**一份「AI 準備度總覽」**：一個總分、三大支柱的燈號、跨支柱的重點，以及一個諮詢切入點。這是把零散健檢變成一張可以放進董事會、也可以拿來找顧問談的總覽。
 
+### 一鍵 DIY（推薦）
+
+裝好三個工具後，一個指令在本機跑完三項健檢再合成總覽：
+
+```bash
+peakstar scan --docs ./company-docs --qa ./qa.csv --mcp ./mcp.json --open
+```
+
+只給其中一兩個輸入也可以，沒提供的支柱會標「未評估」；某個工具沒安裝就略過該支柱。全程本機執行、零外送。
+
+### 或手動合成
+
 ```bash
 # 先各自跑三個工具，產出各自的 report.json，然後：
 peakstar combine ./dataready/report.json ./trustlens/report.json ./mcpguard/report.json

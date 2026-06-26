@@ -15,7 +15,7 @@ import sys
 import webbrowser
 from pathlib import Path
 
-from . import __version__, combine, i18n
+from . import __version__, combine, i18n, scan as scan_mod
 from ._vendor.peakstar_oss_common import render as common_render
 
 
@@ -41,6 +41,16 @@ def _build_parser() -> argparse.ArgumentParser:
     c.add_argument("--format", default="html,json", help="輸出格式，逗號分隔：html,json")
     c.add_argument("--lang", default="zh", choices=["zh", "en"], help="報告語言")
     c.add_argument("--open", action="store_true", help="完成後自動開啟報告")
+
+    s = sub.add_parser("scan", help="一鍵：本機跑三個工具再合成總覽（DIY）")
+    s.add_argument("--docs", default=None, help="DataReady：要健檢的文件資料夾")
+    s.add_argument("--qa", default=None, help="TrustLens：問答對照表 CSV")
+    s.add_argument("--qa-config", default=None, help="TrustLens：trustlens.toml（可選）")
+    s.add_argument("--mcp", default=None, help="MCPGuard：MCP / Agent 設定檔或目錄")
+    s.add_argument("--out", default="./peakstar-overview", help="輸出目錄")
+    s.add_argument("--format", default="html,json", help="總覽輸出格式")
+    s.add_argument("--lang", default="zh", choices=["zh", "en"], help="報告語言")
+    s.add_argument("--open", action="store_true", help="完成後自動開啟總覽")
     return p
 
 
@@ -99,12 +109,49 @@ def run_combine(args: argparse.Namespace) -> int:
     return 0
 
 
+def run_scan(args: argparse.Namespace) -> int:
+    if not (args.docs or args.qa or args.mcp):
+        print("請至少提供一個輸入：--docs（DataReady）/ --qa（TrustLens）/ --mcp（MCPGuard）。",
+              file=sys.stderr)
+        return 2
+
+    out_dir = Path(args.out).expanduser()
+    produced, notes = scan_mod.run_tools(
+        out_dir, args.lang,
+        docs=args.docs, qa=args.qa, qa_config=args.qa_config, mcp=args.mcp,
+    )
+    for n in notes:
+        print(f"  {n}", file=sys.stderr)
+
+    if not produced:
+        print("沒有任何支柱成功產出報告，無法合成總覽。", file=sys.stderr)
+        return 1
+
+    reports = [combine.load_report(p) for p in produced]
+    doc = combine.build_overview(reports, args.lang)
+    written = common_render.write_reports(doc, out_dir, _split(args.format))
+
+    print(common_render.terminal_summary(doc))
+    print()
+    for p in written:
+        print(f"  總覽已產生：{p}")
+    print(f"\n  關於 Peakstar：{doc.cta.url}")
+
+    if args.open:
+        html_path = out_dir / "report.html"
+        if html_path.exists():
+            webbrowser.open(html_path.resolve().as_uri())
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     _ensure_utf8_output()
     parser = _build_parser()
     args = parser.parse_args(argv)
     if args.command == "combine":
         return run_combine(args)
+    if args.command == "scan":
+        return run_scan(args)
     parser.print_help()
     return 0
 
